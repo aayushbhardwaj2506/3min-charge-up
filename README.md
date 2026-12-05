@@ -1,21 +1,49 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# 3-Minute Charge-Up
 
-# Run and deploy your AI Studio app
+**An Android app that turns three minutes into a mood reset.** Tell it how you are breathing, how you feel and how you want to feel. It builds a short cinematic session around you: animated visuals, a synthesised soundtrack that follows your tempo, and guided breathing, styled after a culture you pick.
 
-This contains everything you need to run your app locally.
+Built for students between lectures, before exams, or whenever the day needs a restart.
 
-View your app in AI Studio: https://ai.studio/apps/3611b643-15e5-4f7e-94fb-5d6811a554b6
+## How it works
 
-## Run Locally
+1. **Check in:** choose your breathing, mental state, desired outcome, cultural style (Hindi, Tamil, Marathi, Rajasthani, Japanese and more) and environment, or describe the feeling in your own words.
+2. **Generate:** Gemini returns a structured JSON script for the session. If the network or the API fails, a bundled offline script takes over, so a session always starts.
+3. **Experience:** a full-screen, anime-inspired animated session with on-device synthesised audio whose tempo shifts with each phase.
+4. **Look back:** every session is saved locally, and any of them can be replayed from History.
 
-**Prerequisites:**  [Android Studio](https://developer.android.com/studio)
+## Tech stack
 
+| Layer | Used |
+|---|---|
+| UI | Kotlin, Jetpack Compose, Material 3, custom canvas animation |
+| State | ViewModel + Kotlin coroutines and Flow |
+| AI | Gemini API (JSON response mode) via OkHttp, with offline fallback |
+| Audio | Real-time synthesis with `AudioTrack` (no audio files) |
+| Storage | Room (session history) |
+| Tests | JUnit, Robolectric, Compose screenshot test |
 
-1. Open Android Studio
-2. Select **Open** and choose the directory containing this project
-3. Allow Android Studio to fix any incompatibilities as it imports the project.
-4. Create a file named `.env` in the project directory and set `GEMINI_API_KEY` in that file to your Gemini API key (see `.env.example` for an example)
-5. Remove this line from the app's `build.gradle.kts` file: `signingConfig = signingConfigs.getByName("debugConfig")`
-6. Run the app on an emulator or physical device
+## Project structure
+
+```
+app/src/main/java/com/example/
+├── MainActivity.kt          # Compose screens: onboarding, generating, session, history
+├── ui/ChargeUpViewModel.kt  # app state and session flow
+├── api/GeminiClient.kt      # Gemini request, JSON parsing, offline fallback
+├── api/SoundEngine.kt       # tempo-driven audio synthesis
+└── data/ChargeUpDatabase.kt # Room entity, DAO and repository
+```
+
+## Run it
+
+Requires Android Studio and a device or emulator running Android 7.0 (API 24) or newer.
+
+1. Clone the repo and open it in Android Studio.
+2. Copy `.env.example` to `.env` and set `GEMINI_API_KEY` to your own key. Never commit `.env`.
+3. For a local debug build, remove `signingConfig = signingConfigs.getByName("debugConfig")` from `app/build.gradle.kts`.
+4. Run the `app` configuration.
+
+Without a key the app still works using its offline sessions.
+
+## Status
+
+Prototype, first built in Google AI Studio and extended by hand. A wellbeing aid, not a medical or therapeutic tool.
