@@ -27,11 +27,17 @@ class GreetingScreenshotTest {
     val application = ApplicationProvider.getApplicationContext<Application>()
     val viewModel = ChargeUpViewModel(application)
 
+    // The screen has infinite animations, so Compose never goes idle on its own.
+    // Drive the clock by hand and capture after a fixed time instead.
+    composeTestRule.mainClock.autoAdvance = false
+
     composeTestRule.setContent { 
       MyApplicationTheme { 
         OnboardingScreen(viewModel = viewModel) 
       } 
     }
+
+    composeTestRule.mainClock.advanceTimeBy(1_000)
 
     composeTestRule.onRoot().captureRoboImage(filePath = "src/test/screenshots/greeting.png")
   }
