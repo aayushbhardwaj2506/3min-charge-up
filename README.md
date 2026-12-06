@@ -39,10 +39,16 @@ Requires Android Studio and a device or emulator running Android 7.0 (API 24) or
 
 1. Clone the repo and open it in Android Studio.
 2. Copy `.env.example` to `.env` and set `GEMINI_API_KEY` to your own key. Never commit `.env`.
-3. For a local debug build, remove `signingConfig = signingConfigs.getByName("debugConfig")` from `app/build.gradle.kts`.
-4. Run the `app` configuration.
+3. Run the `app` configuration.
 
 Without a key the app still works using its offline sessions.
+
+From the command line (JDK 17 or newer, Android SDK installed):
+
+```bash
+./gradlew assembleDebug        # APK in app/build/outputs/apk/debug/
+./gradlew testDebugUnitTest    # unit and screenshot tests
+```
 
 ## Status
 
